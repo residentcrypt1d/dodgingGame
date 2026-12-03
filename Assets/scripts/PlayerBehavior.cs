@@ -17,6 +17,9 @@ public class PlayerBehavior : MonoBehaviour
     private AudioSource ohGodOhNo;
     public Vector3 startPosition;
 
+    public int playerSpeed = 2;
+    public GameObject powerUpRef;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -85,9 +88,16 @@ public class PlayerBehavior : MonoBehaviour
     {
         ohGodOhNo.Play();
         Debug.Log("ew ew ew gross it's an [OBJECT]");
-        if (other.gameObject.tag == "Enemy")
+        if (other.gameObject.CompareTag("Enemy"))
         {
             transform.position = startPosition;
+        }
+
+        if (other.gameObject.CompareTag("PowerUp"))
+        {
+            Debug.Log("zoom");
+            playerSpeed += 5;
+            powerUpRef.SetActive(false);
         }
     }
 }

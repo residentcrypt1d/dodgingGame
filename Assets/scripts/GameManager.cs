@@ -28,7 +28,7 @@ public class GameManager : MonoBehaviour
             newPos.x = Random.Range(-9, 9);
             newPos.y = Random.Range(-5, 5);
             GameObject newObj = Instantiate (basicObj, newPos, Quaternion.identity);
-            int randomNum = Random.Range(0, 1);
+            int randomNum = Random.Range(0, 2);
             
             // newObj.GetComponent<HazardBehavior>().basicTarget[randomNum]; // i totally goofed this but idk how to fix it :-(
         }
